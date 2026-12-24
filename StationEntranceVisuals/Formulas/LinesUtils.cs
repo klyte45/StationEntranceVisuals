@@ -55,7 +55,8 @@ public static class LinesUtils
 
     public static Color GetMainColor(Entity buildingRef, Dictionary<string, string> vars)
     {
-        var lineList = GetLines(buildingRef, true);
+        var lineTypeArg = vars.TryGetValue(LINETYPE_VAR, out var lineType) ? lineType : "All";
+        var lineList = GetFilteredLinesList(buildingRef, lineTypeArg, true);
         return lineList.Count != 1 ? Color.white : lineList.First().Color;
     }
 }

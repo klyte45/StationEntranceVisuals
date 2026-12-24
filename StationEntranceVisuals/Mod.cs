@@ -60,12 +60,20 @@ namespace StationEntranceVisuals
         private bool isLoaded = false;
         private void DoWhenLoaded()
         {
-            if (isLoaded) return;
-            log.Info($"Loading patches");
-            if (!DoPatches()) return;
-            RegisterFilesToWe();
-            isLoaded = true;
-            (AssetDatabase<ParadoxMods>.instance.dataSource as ParadoxModsDataSource).onAfterActivePlaysetOrModStatusChanged -= DoWhenLoaded;
+            try
+            {
+                if (isLoaded) return;
+                log.Info($"Loading patches");
+                if (!DoPatches()) return;
+                RegisterFilesToWe();
+                isLoaded = true;
+                (AssetDatabase<ParadoxMods>.instance.dataSource as ParadoxModsDataSource).onAfterActivePlaysetOrModStatusChanged -= DoWhenLoaded;
+            }
+            catch (Exception e)
+            {
+                log.Error($"Error while loading patches: {e}");
+                return;
+            }
         }
 
         private static void DeleteOldFiles(object sender, DoWorkEventArgs e)
